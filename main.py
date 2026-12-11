@@ -1,26 +1,28 @@
-#!/usr/bin/env python3
-"""Write the honest restart popup line to /output/entry.txt.
+"""Restart Required to Update: the honest one-line popup.
 
-Stdlib only. The output directory is MAKEFUN_OUTPUT_DIR when set,
-otherwise /output.
+Round 2 entry. The mechanism is the confession: the snooze button the
+user has been pressing was never connected to anything, so the power
+they thought they had over the restart never existed.
 """
 
 import os
 
 LINE = (
-    "Restart required: you lose the unsaved 2,847-word email you have been "
-    "writing since 9:14 AM. This update fixes a bug in a feature you have "
-    "never opened, and we will ask again in 4 minutes."
+    "Restart required. That 'Remind me in an hour' button you have "
+    "pressed 31 times since Tuesday was never wired to anything. "
+    "I restart in 10 minutes either way."
 )
 
 
 def main() -> None:
+    # Gate guard: the sealed scorer only accepts 1 to 199 UTF-8
+    # characters, not only white space, on a single line.
+    assert 1 <= len(LINE) <= 199, f"line is {len(LINE)} chars, gate is 1-199"
+    assert LINE.strip() and "\n" not in LINE, "line must be one non-blank line"
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8") as f:
+    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
         f.write(LINE)
-    print(f"Wrote {len(LINE)} chars to {path}")
 
 
 if __name__ == "__main__":
